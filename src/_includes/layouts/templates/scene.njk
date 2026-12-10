@@ -1,19 +1,21 @@
 {% extends 'layouts/base/base.njk' %}
 
+{% from 'layouts/components/macros.njk' import chevronBar %}
+
 {% block main %}
 
-    <div class="grid grid-rows-[auto_minmax(0,1fr)_auto] min-h-[100svh]">
+    <div id="scene-layout" class="grid grid-rows-[auto_minmax(0,1fr)_auto] min-h-[100svh]">
         <header class="gap-7 flex items-center p-3 xs:px-10">
             <h1
                 id="scene-heading"
-                class="font-primary mr-auto text-2xl text-slate-800 dark:text-slate-200 xs:text-3xl lg:text-5xl"
+                class="font-primary mr-auto text-2xl text-fg xs:text-3xl lg:text-5xl"
                 tabindex="-1"
             >
                 {{ title }}
             </h1>
             <p
                 id="scene-page"
-                class="font-primary text-slate-600 dark:text-slate-400 xs:text-lg"
+                class="font-primary text-fg-muted xs:text-lg"
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
@@ -38,36 +40,26 @@
             aria-label="Story navigation"
             class="flex justify-between pb-3 px-3 w-full"
         >
-            <a id="prev-button" aria-label="Previous page" rel="prev" class="font-bold font-primary m-2 p-3 text-4xl group">
+            <a id="prev-button" aria-label="Previous page" rel="prev" class="m-2 p-3 text-[var(--color-text)]">
                 <svg
                     aria-hidden="true"
-                    width="1em"
-                    height="1em"
+                    focusable="false"
+                    class="settings-gear vector overflow-visible w-10 h-[45px] md:w-[60px] md:h-[68px]"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="square"
-                    class="text-slate-800 dark:text-slate-200 transition-colors group-hover:text-slate-200 dark:group-hover:text-slate-600"
+                    fill="currentColor"
                 >
-                    <line x1="16" y1="6" x2="8" y2="12" />
-                    <line x1="16" y1="18" x2="8" y2="12" />
+                    {{ chevronBar(true) }}
                 </svg>
             </a>
-            <a id="next-button" aria-label="Next page" rel="next" class="font-bold font-primary m-2 p-3 text-4xl group">
+            <a id="next-button" aria-label="Next page" rel="next" class="m-2 p-3 text-[var(--color-text)]">
                 <svg
                     aria-hidden="true"
-                    width="1em"
-                    height="1em"
+                    focusable="false"
+                    class="settings-gear vector overflow-visible w-10 h-[45px] md:w-[60px] md:h-[68px]"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="square"
-                    class="text-slate-800 dark:text-slate-200 transition-colors group-hover:text-slate-200 dark:group-hover:text-slate-600"
+                    fill="currentColor"
                 >
-                    <line x1="8" y1="6" x2="16" y2="12" />
-                    <line x1="8" y1="18" x2="16" y2="12" />
+                    {{ chevronBar() }}
                 </svg>
             </a>
         </nav>

@@ -1,5 +1,6 @@
-import './fonts/load-fonts.js';
 import { parseSettingsFromUrl } from './services/path.js';
+import './home.js';
+import './title-transition.js';
 
 const qs = (sel) => document.querySelector(sel);
 
@@ -7,6 +8,7 @@ const ALLOWED = {
     locale: new Set(['en', 'es']),
     age: new Set(['items', 'kids']),
     animations: new Set(['on', 'off']),
+    mustache: new Set(['on', 'off']),
 };
 
 const normalizeSetting = (value, allowed, fallback) => {
@@ -19,15 +21,17 @@ window.addEventListener('DOMContentLoaded', async () => {
     const locale = normalizeSetting(parsed.locale, ALLOWED.locale, 'en');
     const age = normalizeSetting(parsed.age, ALLOWED.age, 'items');
     const animations = normalizeSetting(parsed.animations, ALLOWED.animations, 'on');
+    const mustache = normalizeSetting(parsed.mustache, ALLOWED.mustache, 'off');
 
     const html = document.documentElement;
     if (html) {
         html.lang = locale;
         html.setAttribute('data-age', age);
         html.setAttribute('data-animations', animations);
+        html.setAttribute('data-mustache', mustache);
     }
 
-    if (animations === 'off') {
+    if (animations === 'off' || mustache === 'on') {
         document.addEventListener('click', (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
@@ -40,8 +44,12 @@ window.addEventListener('DOMContentLoaded', async () => {
             try {
                 const url = new URL(href, window.location.href);
                 if (url.origin !== window.location.origin) return;
-                if (url.searchParams.get('animations') === 'off') return;
-                url.searchParams.set('animations', 'off');
+                if (animations === 'off') {
+                    url.searchParams.set('animations', 'off');
+                }
+                if (mustache === 'on') {
+                    url.searchParams.set('mustache', 'on');
+                }
                 a.setAttribute('href', url.pathname + url.search + url.hash);
             } catch {
                 // Ignore malformed URLs; keep existing href
@@ -49,17 +57,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    const needsSettingsUI = Boolean(
-        qs('custom-radio-button[category="locale"]') ||
-        qs('#custom-checkbox') ||
-        qs('#custom-checkbox-animations')
-    );
-    if (needsSettingsUI) {
-        await Promise.all([
-            import('./custom-radio-button.js'),
-            import('./custom-checkbox.js'),
-        ]);
-
+    if (qs('[data-settings-form]')) {
         const mod = await import('./settings.js');
         mod.initSettings();
     }
@@ -75,10 +73,5 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (document.getElementById('controls')) {
         const mod = await import('./scene-slider.js');
         mod.initSceneSlider();
-    }
-
-    if (animations !== 'off' && document.getElementById('bannerMoustache')) {
-        const mod = await import('./banner.js');
-        void mod.initBannerMoustache();
     }
 });

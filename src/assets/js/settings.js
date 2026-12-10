@@ -1,59 +1,36 @@
-import { parseSettingsFromUrl, buildUrl, DEFAULTS } from './services/path.js';
+import { parseSettingsFromUrl, buildUrl } from './services/path.js';
 
 export function initSettings() {
-  let settings = parseSettingsFromUrl();
+  const form = document.querySelector('[data-settings-form]');
+  if (!form) return;
 
-  const localeRadios = document.querySelectorAll('custom-radio-button[category=locale]');
-  const ageCheckbox = document.getElementById('custom-checkbox');
-  const animationsCheckbox = document.getElementById('custom-checkbox-animations');
+  const settings = parseSettingsFromUrl();
+  const closeLink = document.querySelector('[data-settings-close]');
 
-  function updateLocaleRadios(selectedLocale) {
-    localeRadios.forEach(radio => {
-      const value = radio.getAttribute('value');
-      if (value === selectedLocale) {
-        radio.setAttribute('checked', '');
-      } else {
-        radio.removeAttribute('checked');
-      }
-    });
-  }
+  form.elements.locale.value = settings.locale;
+  form.elements.age.checked = settings.age === 'kids';
+  form.elements.animations.checked = settings.animations === 'on';
+  form.elements.mustache.checked = settings.mustache === 'on';
 
-  updateLocaleRadios(settings.locale);
+  const homeUrl = buildUrl(settings);
+  closeLink?.setAttribute('href', homeUrl);
 
-  if (ageCheckbox) ageCheckbox.checked = settings.age === 'kids';
-  if (animationsCheckbox) animationsCheckbox.checked = settings.animations === 'on';
-
-  const go = (next) => {
-    const url = buildUrl({
-      locale: next.locale ?? DEFAULTS.locale,
-      age: next.age ?? DEFAULTS.age,
-      animations: next.animations ?? DEFAULTS.animations,
-    });
-    if (url !== window.location.pathname + window.location.search) {
-      window.location.assign(url);
-    }
-  };
-
-  // Locale change
-  localeRadios.forEach(radio => {
-    radio.addEventListener('change', (e) => {
-      const value = e.detail?.value || radio.getAttribute('value');
-      if (!value || value === settings.locale) return;
-      go({ ...settings, locale: value, age: ageCheckbox?.checked ? 'kids' : 'items', animations: animationsCheckbox?.checked ? 'on' : 'off' });
-    });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    window.location.assign(
+      buildUrl({
+        locale: data.get('locale'),
+        age: data.has('age') ? 'kids' : 'items',
+        animations: data.has('animations') ? 'on' : 'off',
+        mustache: data.has('mustache') ? 'on' : 'off',
+      })
+    );
   });
 
-  // Age change
-  ageCheckbox?.addEventListener('change', (e) => {
-    const nextAge = e.target.checked ? 'kids' : 'items';
-    if (nextAge === settings.age) return;
-    go({ ...settings, age: nextAge });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') window.location.assign(homeUrl);
   });
 
-  // Animations change
-  animationsCheckbox?.addEventListener('change', (e) => {
-    const nextAnim = e.target.checked ? 'on' : 'off';
-    if (nextAnim === settings.animations) return;
-    go({ ...settings, animations: nextAnim });
-  });
+  document.getElementById('settings-title')?.focus();
 }

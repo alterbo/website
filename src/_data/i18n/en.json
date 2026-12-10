@@ -4,8 +4,12 @@
   },
   "settings": {
     "title": "Settings",
+    "open": "Open settings",
+    "close": "Close settings",
+    "apply": "Ok",
     "language": "Language",
     "motion": "Motion",
+    "hairing": "Hairdressing",
     "parental": "Parental control",
     "category": "Category"
   },
@@ -25,6 +29,12 @@
   "animations": {
     "label": "Animations"
   },
+  "hair": {
+    "label": "Hair"
+  },
+  "mustache": {
+    "label": "Mustache"
+  },
   "story": {
     "start": "Start story",
     "navigation": "Story navigation",
@@ -33,10 +43,8 @@
     "pageOf": "Page {{current}} of {{total}}"
   },
   "homepage": {
-    "title": "The Homepage",
-    "titlefirst": "The",
-    "titlesecond": "Homepage",
-    "subtitle": "of Alberto Ferrero",
+    "title": "Site",
+    "subtitle": "Alberto Ferrero",
     "customheading": "This is the homepage, a quiet place.",
     "customtext": "You may find here everything you need, or nothing, or the homepage."
   },
@@ -45,13 +53,16 @@
     "category": "Category",
     "info": "Info",
     "gohome": "Go to homepage",
-    "related": "From around the site"
+    "related": "More around the site"
   },
   "scene": {
     "navigatebacktoitempage": "Navigate back to item page"
   },
   "sequence": {
     "enter": "Enter"
+  },
+  "app": {
+    "open": "Open app"
   },
   "feed": {
     "subscribe": "RSS feed"

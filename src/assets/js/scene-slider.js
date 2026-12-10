@@ -10,10 +10,14 @@ export function initSceneSlider() {
   const pageIndicator = document.getElementById('scene-page');
   const pageIndicatorNumber = document.getElementById('scene-page-number');
 
-  const SWIPE_THRESHOLD_X = 56;
+  const SWIPE_MIN_DISTANCE = 48;
+  const SWIPE_MIN_FLICK_DISTANCE = 24;
+  const SWIPE_MIN_VELOCITY = 0.4;
   const HORIZONTAL_DOMINANCE_RATIO = 1.2;
+  const EDGE_GUARD = 24;
 
-  const swipeTarget = document.querySelector('scene-viewer') || document.body;
+  const layout = document.getElementById('scene-layout');
+  const swipeTarget = layout || document.querySelector('scene-viewer') || document.body;
 
   swipeTarget.style.touchAction = 'pan-y';
 
@@ -29,6 +33,7 @@ export function initSceneSlider() {
   }
 
   function handleKeydown(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const key = event.key;
     if (key === 'ArrowLeft' && prevButton?.getAttribute('href')) {
       window.location.href = prevButton.getAttribute('href');
@@ -42,96 +47,41 @@ export function initSceneSlider() {
     revealHeadingOnInteraction();
   }
 
-  if (('ontouchstart' in window || navigator.maxTouchPoints) && lengthElement) {
-    lengthElement.classList.add('on-touch-device');
-  }
+  let gesture = null;
 
-  const supportsPointer = 'PointerEvent' in window;
-  if (supportsPointer) {
-    let activePointerId = null;
-    let startX = 0;
-    let startY = 0;
-
-    const isTouchLike = (e) =>
-      e.pointerType === 'touch' ||
-      (e.pointerType === 'mouse' && navigator.maxTouchPoints > 0);
-
-    function onPointerDown(e) {
-      if (!isTouchLike(e)) return;
-      activePointerId = e.pointerId;
-      startX = e.clientX;
-      startY = e.clientY;
+  swipeTarget.addEventListener('pointerdown', (e) => {
+    const nearEdge = e.clientX < EDGE_GUARD || e.clientX > window.innerWidth - EDGE_GUARD;
+    if (e.pointerType === 'mouse' || !e.isPrimary || nearEdge || e.target.closest('a')) {
+      gesture = null;
+      return;
     }
+    gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, time: e.timeStamp };
+  }, { passive: true });
 
-    function finishSwipe(e) {
-      if (e.pointerId !== activePointerId || !isTouchLike(e)) return;
-      const endX = e.clientX;
-      const endY = e.clientY;
-      const dx = endX - startX;
-      const dy = endY - startY;
-      const isHorizontalSwipe =
-        Math.abs(dx) >= SWIPE_THRESHOLD_X &&
-        Math.abs(dx) > Math.abs(dy) * HORIZONTAL_DOMINANCE_RATIO;
+  swipeTarget.addEventListener('pointerup', (e) => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    const dx = e.clientX - gesture.x;
+    const dy = e.clientY - gesture.y;
+    const elapsed = e.timeStamp - gesture.time || 1;
+    gesture = null;
 
-      if (isHorizontalSwipe) {
-        if (dx < 0 && nextButton?.getAttribute('href')) {
-          window.location.href = nextButton.getAttribute('href');
-        } else if (dx > 0 && prevButton?.getAttribute('href')) {
-          window.location.href = prevButton.getAttribute('href');
-        }
-      }
-      activePointerId = null;
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+
+    const isSwipe =
+      absX > absY * HORIZONTAL_DOMINANCE_RATIO &&
+      (absX >= SWIPE_MIN_DISTANCE ||
+        (absX >= SWIPE_MIN_FLICK_DISTANCE && absX / elapsed >= SWIPE_MIN_VELOCITY));
+
+    if (isSwipe) {
+      const href = (dx < 0 ? nextButton : prevButton)?.getAttribute('href');
+      if (href) window.location.href = href;
     }
+  }, { passive: true });
 
-    function cancelSwipe() {
-      activePointerId = null;
-    }
-
-    swipeTarget.addEventListener('pointerdown', onPointerDown, { passive: true });
-    swipeTarget.addEventListener('pointerup', finishSwipe, { passive: true });
-    swipeTarget.addEventListener('pointercancel', cancelSwipe, { passive: true });
-  } else {
-    // Touch events fallback
-    let startX = 0;
-    let startY = 0;
-    let endX = 0;
-    let endY = 0;
-
-    function handleTouchStart(event) {
-      const t = event.touches[0];
-      startX = t.clientX;
-      startY = t.clientY;
-      endX = startX;
-      endY = startY;
-    }
-
-    function handleTouchMove(event) {
-      const t = event.touches[0];
-      endX = t.clientX;
-      endY = t.clientY;
-    }
-
-    function handleTouchEnd() {
-      const dx = endX - startX;
-      const dy = endY - startY;
-      const isHorizontalSwipe =
-        Math.abs(dx) >= SWIPE_THRESHOLD_X &&
-        Math.abs(dx) > Math.abs(dy) * HORIZONTAL_DOMINANCE_RATIO;
-
-      if (isHorizontalSwipe) {
-        if (dx < 0 && nextButton?.getAttribute('href')) {
-          window.location.href = nextButton.getAttribute('href');
-        } else if (dx > 0 && prevButton?.getAttribute('href')) {
-          window.location.href = prevButton.getAttribute('href');
-        }
-      }
-    }
-
-    swipeTarget.addEventListener('touchstart', handleTouchStart, { passive: true });
-    swipeTarget.addEventListener('touchmove', handleTouchMove, { passive: true });
-    swipeTarget.addEventListener('touchend', handleTouchEnd, { passive: true });
-  }
-  
+  swipeTarget.addEventListener('pointercancel', () => {
+    gesture = null;
+  }, { passive: true });
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('pointerdown', revealHeadingOnInteraction, { passive: true });
   document.addEventListener('click', revealHeadingOnInteraction, { passive: true });

@@ -1,4 +1,4 @@
-{% from 'layouts/components/macros.njk' import itemCard %}
+{% from 'layouts/components/macros.njk' import itemLink %}
 
 {% for category in site.categories %}
   {% if age in category.ages %}
@@ -6,17 +6,16 @@
     {% set items = collections[locale + '_' + age + '_' + categoryKey] %}
     {% if items and items.length %}
       <section id="{{ categoryKey }}" class="mb-16">
-        <div class="inline-grid my-10">
-          <h2 class="font-primary mb-10 text-3xl pl-7 xs:pl-12">
+        <div class="items-category-container flex justify-end my-7 pr-7 sticky top-0 xs:mb-7 xs:pr-30">
+          <h2 class="items-category font-primary p-3 text-3xl xs:text-5xl">
             {{ ('category.' + categoryKey) | t(locale) }}
           </h2>
-          <hr />
         </div>
-        <ul class="gap-y-7 grid grid-cols-[var(--auto-grid)] w-full">
+        <ul class="items-list title-container flex flex-col gap-7">
           {% for item in items | reverse %}
             {% if item.data.title %}
-              <li class="flex">
-                {{ itemCard(item, locale) }}
+              <li class="item inline-flex">
+                {{ itemLink(item) }}
               </li>
             {% endif %}
           {% endfor %}

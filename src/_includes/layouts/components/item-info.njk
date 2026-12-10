@@ -1,0 +1,25 @@
+{% from 'layouts/components/macros.njk' import itemFooter %}
+
+<aside class="item-info py-10 xs:pb-10">
+    <div class="frame frame-lg frame-no-right flex flex-col gap-3 ml-7 p-7 xs:ml-30 xs:pr-37">
+        <h2 class="font-primary text-xl md:text-3xl">
+            {% set normalizedCategory = category | categoryKey %}
+            {{ ('category.' + normalizedCategory) | t(locale) }}
+        </h2>
+        {{ itemFooter(date, locale) }}
+        <div class="frame">
+            <div class="overflow-hidden">
+                <svg viewBox="0 0 800 200" class="item-vector-frame w-full h-auto origin-bottom vector scale-[1.5]" role="img" aria-label="{{ title }}">
+                    <rect class="solid" width="800" height="200" fill="currentColor"></rect>
+                    <g>
+                        {% if path %}
+                            <path class="shape solid" d="{{ path }}" />
+                        {% else %}
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="42" fill="currentColor">{{ title }}</text>
+                        {% endif %}
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</aside>

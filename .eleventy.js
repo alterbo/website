@@ -56,6 +56,14 @@ export default function (eleventyConfig) {
     // Assets are copied to the output first, then Vite (via the plugin)
     // post-processes HTML to replace entrypoints with hashed/minified bundles.
     eleventyConfig.addPassthroughCopy('src/assets');
+
+    // Only the latin 400/700 woff2 files from @fontsource are used.
+    for (const weight of [400, 700]) {
+        eleventyConfig.addPassthroughCopy({
+            [`node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-${weight}-normal.woff2`]:
+                `assets/fonts/atkinson-hyperlegible-latin-${weight}-normal.woff2`,
+        });
+    }
     
     const locales = ['en', 'es'];
     const ages = ['items', 'kids'];
@@ -216,6 +224,16 @@ export default function (eleventyConfig) {
             }
         })
     );
+
+    // ::first-letter can't be animated with `transform` (it's not in the list of
+    // properties the CSS spec allows on that pseudo-element), so wrap the first
+    // letter of the first paragraph in a real <span> that CSS can animate.
+    eleventyConfig.addFilter('dropCap', (html) => {
+        if (typeof html !== 'string') return html;
+        return html.replace(/(<p(?:\s[^>]*)?>)([^<])/, (match, openTag, firstChar) =>
+            `${openTag}<span class="first-letter">${firstChar}</span>`
+        );
+    });
 
     eleventyConfig.addFilter('categoryKey', function (category) {
         const raw = String(category ?? '').trim().toLowerCase();

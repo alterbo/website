@@ -1,0 +1,16 @@
+<div class="background-illustration" aria-hidden="true">
+    <div class="bg-item-static bg-item-page">
+        <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice">
+            {% if path %}
+                <path class="shape" d="{{ path }}" />
+            {% else %}
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="42" fill="currentColor">{{ title }}</text>
+            {% endif %}
+        </svg>
+    </div>
+    <div class="bg-item">
+        <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice">
+            <path class="shape" d=""></path>
+        </svg>
+    </div>
+</div>

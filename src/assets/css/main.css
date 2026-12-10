@@ -1,27 +1,19 @@
 @import "tailwindcss";
-@import './banner.css';
 @import './scene.css';
 
 @font-face {
-    font-family: "Instrument Sans";
-    src: url("/assets/fonts/InstrumentSans-Regular.woff2") format("woff2");
+    font-family: "Atkinson Hyperlegible";
+    src: url("/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
-    font-family: "Instrument Sans";
-    src: url("/assets/fonts/InstrumentSans-Bold.woff2") format("woff2");
+    font-family: "Atkinson Hyperlegible";
+    src: url("/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
-}
-@font-face {
-    font-family: "Playfair Display";
-    src: url("/assets/fonts/PlayfairDisplay-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: optional;
 }
 
 @theme {
@@ -29,7 +21,7 @@
     --grid-template-rows-lol: 100px auto;
     --grid-template-rows-nonlol: auto;
     --grid-template-rows-pink-floyd: repeat(2, auto 1fr);
-    --max-width-settings-full: calc(100vw - 3.5rem - 4px);
+    --max-width-settings-full: calc(90dvw + 7px);
     --min-height-full-moon: calc(100svh - 4rem);
     --breakpoint-xs: 36rem;
     --card-size: 460px;
@@ -37,16 +29,42 @@
     --auto-grid-related: repeat(auto-fit, minmax(min(var(--card-size, 460px), 100%), 1fr));
 }
 
+/* Theme-aware colors for templates (text-fg, border-line, ...): their values
+   come from the --theme-* variables below, so they follow data-age and the OS scheme. */
+@theme inline {
+    --color-fg: var(--theme-fg);
+    --color-fg-soft: var(--theme-fg-soft);
+    --color-fg-muted: var(--theme-fg-muted);
+    --color-fg-dim: var(--theme-fg-dim);
+    --color-heading-muted: var(--theme-heading-muted);
+    --color-line: var(--theme-line);
+    --color-line-hover: var(--theme-line-hover);
+}
+
 :root {
-  --color-bg: #f1f1f1;
+  --theme-fg: #1e293b;
+  --theme-fg-soft: #334155;
+  --theme-fg-muted: #475569;
+  --theme-fg-dim: #e2e8f0;
+  --theme-heading-muted: #94a3b8;
+  --theme-line: #e2e8f0;
+  --theme-line-hover: #94a3b8;
+  --stroke-hairline: 1px;
+  --stroke-arrow: 1.5px;
+  --stroke-icon: 2px;
+  --stroke-vector: 3px;
+  --stroke-vector-wide: 2px;
+  --color-bg: #fdfdfd;
   --color-bg-light: #f1f1f1;
   --color-border: #252525;
   --color-text: #1c1c1c;
+  --color-text-disabled: #a1a1a1;
   --color-link: #1C426F;
-  --color-link-hover-bg: #1C426F;
-  --color-link-hover-text: #f1f1f1;
+  --color-link-hover-bg: #f1f1f1;
+  --color-link-hover-text: #2c4769;
   --color-surface: #fff;
   --color-surface-light: #e5e5e5;
+  --color-accent: #707070;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,16 +73,80 @@
     --color-bg-light: #f5f5f5;
     --color-border: #f1f1f1;
     --color-text: #f1f1f1;
+    --color-text-disabled: #a1a1a1;
     --color-link: #90caf9;
-    --color-link-hover-bg: #90caf9;
-    --color-link-hover-text: #1C426F;
+    --color-link-hover-bg: #1C426F;
+    --color-link-hover-text: #74bbf6;
     --color-surface: #282828;
     --color-surface-light: #3a3a3a;
+    --color-accent: #232323;
+    --theme-fg: #e2e8f0;
+    --theme-fg-soft: #cbd5e1;
+    --theme-fg-muted: #94a3b8;
+    --theme-fg-dim: #475569;
+    --theme-heading-muted: #475569;
+    --theme-line: #334155;
+    --theme-line-hover: #475569;
+  }
+}
+
+/* Kids: a happy blue with white text and yellow accents, following the OS
+   light/dark scheme, and thicker strokes. */
+html[data-age="kids"] {
+  --color-bg: #1b66d2;
+  --color-bg-light: #3b86ee;
+  --color-border: #fff;
+  --color-text: #fff;
+  --color-text-disabled: #b6d2fa;
+  --color-link: #ffee70;
+  --color-link-hover-bg: #1a5cc0;
+  --color-link-hover-text: #fff;
+  --color-surface: #1553b0;
+  --color-surface-light: #2b7cea;
+  --color-accent: #ffee70;
+  --theme-fg: #fff;
+  --theme-fg-soft: #fff;
+  --theme-fg-muted: #d6e6ff;
+  --theme-fg-dim: #ffee70;
+  --theme-heading-muted: #bcd7ff;
+  --theme-line: #6fa3ee;
+  --theme-line-hover: #ffee70;
+  --stroke-hairline: 2px;
+  --stroke-arrow: 3px;
+  --stroke-icon: 3px;
+  --stroke-vector: 4.5px;
+  --stroke-vector-wide: 3.5px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-age="kids"] {
+    --color-bg: #1a3fb5;
+    --color-bg-light: #2a52cc;
+    --color-border: #eaf1ff;
+    --color-text: #eaf1ff;
+    --color-text-disabled: #8fa9e6;
+    --color-link: #ffee70;
+    --color-link-hover-bg: #142f8c;
+    --color-link-hover-text: #eaf1ff;
+    --color-surface: #122d85;
+    --color-surface-light: #2149c4;
+    --color-accent: #ffee70;
+    --theme-fg: #eaf1ff;
+    --theme-fg-soft: #d0defc;
+    --theme-fg-muted: #b9cffb;
+    --theme-fg-dim: #ffee70;
+    --theme-heading-muted: #8fb0f5;
+    --theme-line: #3f64d1;
+    --theme-line-hover: #ffee70;
   }
 }
 
 html:not([data-animations="off"]) {
     scroll-behavior: smooth;
+}
+
+html {
+    scrollbar-gutter: stable;
 }
 
 html,
@@ -82,20 +164,20 @@ h1, h2, h3, h4, h5, h6 {
     font-family: serif;
 }
 
-html.fonts-loaded body {
-    font-family: "Instrument Sans", sans-serif;
+/* Fonts come from @fontsource (copied in .eleventy.js) and are preloaded in
+   base.njk; font-display: swap keeps text rendering non-blocking. */
+body {
+    font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
-html.fonts-loaded h1, html.fonts-loaded h2, html.fonts-loaded h3,
-html.fonts-loaded h4, html.fonts-loaded h5, html.fonts-loaded h6 {
-    font-family: "Playfair Display", serif;
+h1, h2, h3, h4, h5, h6, a {
+    font-family: "Atkinson Hyperlegible", serif;
+    font-weight: 700;
 }
 
 a {
     color: var(--color-link);
-    border-bottom: 1px dashed var(--color-border);
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    transition: color 0.2s;
 
     .icon {
         stroke: var(--color-link);
@@ -104,10 +186,7 @@ a {
     &:active,
     &:hover,
     &:focus-visible {
-        background: var(--color-link-hover-bg);
-        border-bottom-color: transparent;
         color: var(--color-link-hover-text);
-        outline: none;
 
         .icon {
             stroke: var(--color-link-hover-text);
@@ -122,11 +201,28 @@ p {
     }
 }
 
-.item-contents p:first-of-type {
-    &::first-letter {
-        background-color: var(--color-surface);
-        font-family: "Playfair Display", serif;
-        font-weight: 400;
+.item-contents {
+    animation: items-animation linear both;
+    animation-timeline: view();
+
+    /*
+     * A real <span class="first-letter"> (added by the `dropCap` filter)
+     * wraps the first letter of the first paragraph instead of using
+     * ::first-letter, since `transform` isn't an applicable property on
+     * that pseudo-element and the spin animation wouldn't render.
+     */
+    .first-letter {
+        animation: 1.35s linear item-first-letter-animation;
+        background-color: var(--color-bg);
+        /* Bottom corners only, since the top edge is open (see .frame::before) */
+        --frame-top: 0;
+        position: relative;
+        border-width: var(--stroke-hairline);
+        border-top-width: 0;
+        border-style: solid;
+        border-color: var(--color-text);
+        font-family: "Atkinson Hyperlegible", serif;
+        font-weight: 700;
         font-size: 2.5rem;
         line-height: 1;
         color: var(--color-text);
@@ -152,21 +248,16 @@ textarea, select {
 
 article ul {
     margin: 1rem 0;
+    padding-inline-start: 1.25rem;
+    list-style: square outside;
 }
 
-article ul li:before {
-    content: "▪";
-    color: lightgray;
-    padding-right: 0.5rem;
-    font-size: larger;
+article ul li::marker {
+    color: var(--color-text-disabled);
 }
 
 fieldset > legend {
     white-space: nowrap;
-}
-
-hr {
-    color: var(--color-text);
 }
 
 .vector {
@@ -181,10 +272,11 @@ hr {
     }
     .shape {
         stroke: var(--color-text);
-        stroke-width: 1px;
-    }
-    .border-secondary {
-        stroke: var(--color-surface);
+        stroke-width: var(--stroke-vector);
+
+        @media (width >= 768px) {
+            stroke-width: var(--stroke-vector-wide);
+        }
     }
 
     @media (prefers-color-scheme: dark) {
@@ -205,66 +297,393 @@ hr {
     color: var(--color-text);
 }
 
-:is(.fold, .fold-list-item) {
-    display: grid;
+.background-container {
+    scroll-timeline: --background-timeline;
 }
 
-.fold {
-    @media (width >= 36rem) {
-        grid-template-areas:
-        "banner heading heading"
-        "banner content content"
-        "aside-header aside aside";
+.bg-art {
+    animation: background-animation linear;
+    animation-timeline: scroll(nearest block);
+}
+
+.background-illustration {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    contain: paint;
+}
+
+.background-illustration svg {
+    height: 100%;
+}
+
+.background-illustration {
+    .bg-art,
+    .bg-item,
+    .bg-item-static {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.75s ease;
+    }
+
+    .bg-item,
+    .bg-item-static {
+        z-index: -10;
+
+        .shape {
+            fill: none;
+            stroke: var(--color-text);
+            stroke-width: var(--stroke-hairline);
+            vector-effect: non-scaling-stroke;
+        }
+    }
+
+    /* Hidden until a link is hovered/focused (see home.js), so the swap
+       between item shapes fades smoothly instead of popping in/out. */
+    .bg-item {
+        opacity: 0;
+    }
+
+    &.is-item .bg-item {
+        opacity: 1;
     }
 }
 
-.fold-list-item {
-    @media (width >= 36rem) {
-        grid-template-areas:
-            "counter divider divider";
+.bg-item,
+.bg-item-static {
+    svg {
+        animation: bg-item-animation linear both;
+        transform: translateX(-150svh);
     }
 }
 
-.banner {
-    hr {
-        bottom: 2rem;
-        position: relative;
-        z-index: -1;
+.bg-item {
+    svg {
+        animation-timeline: scroll(nearest block);
     }
-    @media (width >= 36rem) {
-        grid-area: banner;
+}
 
-        hr {
-            display: none;
+.bg-item-static svg {
+    animation-direction: reverse;
+    animation-timeline: view();
+}
+
+.item-vector-frame {
+    animation: vector-frame-animation linear both;
+    animation-timeline: scroll(root block);
+}
+
+.items-container {
+    scroll-timeline: --list-timeline;
+}
+
+.items-category-container,
+.items-category {
+    background-color: var(--color-bg);
+}
+
+.items-category-container {
+    position: sticky;
+    scroll-timeline: --category-timeline;
+    z-index: 10;
+
+    @media (min-width: 1280px) {
+        background-color: transparent;   
+    }
+}
+
+.item-container {
+    scroll-timeline: --item-timeline;
+}
+
+.items-category {
+    animation: items-category-animation linear;
+    animation-timeline: view();
+}
+
+.items-list {
+    animation: items-animation linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+    position: relative;
+}
+
+.item-info,
+.item-contents {
+    position: relative;
+}
+
+/*
+ * Entry slide-up of the item page content. It's a regular animation of the elements
+ * themselves (on `translate`, so it composes with the scroll-driven `transform` of
+ * .item-contents) instead of one on a `::view-transition-new` pseudo-element, which
+ * Safari snaps to its end position.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-animations="off"]) {
+        .item-info {
+            animation: item-info-animation 0.7s ease-out both;
+        }
+
+        .item-contents {
+            animation: items-animation linear both, item-contents-animation 0.85s ease-out both;
+            animation-timeline: view(), auto;
         }
     }
 }
 
-.heading {
-    @media (width >= 36rem) {
-        grid-area: heading;
-    }
+/*
+ * Decorated frame: a 1px box (outline) with small straight corners, a bit thicker,
+ * centered on the outline line (half inside, half outside). The corners are
+ * background gradients of a ::before, so the element needs `position: relative`.
+ * Set --frame-line / --frame-corner-color to recolor it and use .frame-lg for wide
+ * containers. The title only shows it on hover, focus and as the page title.
+ *
+ * Corners can be hidden for the sides of the box touching the screen edge:
+ * .frame-no-left, .frame-no-right, .frame-no-top, .frame-no-bottom (a corner is
+ * hidden when either of its two sides is).
+ */
+.frame,
+.title:hover,
+.title:focus-visible,
+.title.page-title {
+    position: relative;
+    outline: var(--stroke-hairline) solid var(--frame-line, var(--color-text));
 }
-.content {
-    @media (width >= 36rem) {
-        grid-area: content;
-    }
+
+.frame::before,
+.title:hover::before,
+.title:focus-visible::before,
+.title.page-title::before,
+.item-contents .first-letter::before {
+    --s: var(--frame-size, 8px);
+    --t: calc(var(--stroke-hairline) * 3);
+    --bar: linear-gradient(var(--frame-corner-color, var(--color-link)), var(--frame-corner-color, var(--color-link)));
+    --tl: calc(var(--frame-left, 1) * var(--frame-top, 1));
+    --tr: calc(var(--frame-right, 1) * var(--frame-top, 1));
+    --bl: calc(var(--frame-left, 1) * var(--frame-bottom, 1));
+    --br: calc(var(--frame-right, 1) * var(--frame-bottom, 1));
+    content: "";
+    position: absolute;
+    inset: calc((var(--stroke-hairline) + var(--t)) / -2);
+    pointer-events: none;
+    background-image: var(--bar), var(--bar), var(--bar), var(--bar),
+        var(--bar), var(--bar), var(--bar), var(--bar);
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-size:
+        calc(var(--s) * var(--tl)) var(--t), calc(var(--t) * var(--tl)) var(--s),
+        calc(var(--s) * var(--tr)) var(--t), calc(var(--t) * var(--tr)) var(--s),
+        calc(var(--s) * var(--bl)) var(--t), calc(var(--t) * var(--bl)) var(--s),
+        calc(var(--s) * var(--br)) var(--t), calc(var(--t) * var(--br)) var(--s);
+    background-repeat: no-repeat;
 }
-.aside {
-    @media (width >= 36rem) {
-        grid-area: aside;
-    }
+
+.frame-lg {
+    --frame-size: 16px;
 }
-.aside-header {
-    @media (width >= 36rem) {
-        grid-area: aside-header;
+
+.frame-link {
+    --frame-line: var(--color-link);
+}
+
+.frame-no-left {
+    --frame-left: 0;
+}
+
+.frame-no-right {
+    --frame-right: 0;
+}
+
+.title {
+    --frame-line: var(--color-link-hover-text);
+    --frame-left: 0;
+    color: var(--color-link-hover-text);
+    font-size: 1.35rem;
+    padding-block: 0.125rem;
+    padding-inline: 1.5rem;
+    margin-inline-end: 1rem;
+    text-transform: uppercase;
+
+    @media (min-width: 768px) {
+        font-size: 3.25rem;
+        padding-inline: 7rem;
     }
 }
 
-.banner-moustache {
-    max-block-size: 30svh;
-    @media (width >= 36rem) {
-        max-block-size: 50svh;
+@view-transition {
+  navigation: auto;
+}
+
+.settings-gear {
+    display: block;
+
+    .gear-bar {
+        fill: var(--color-bg);
+        stroke: currentColor;
+        stroke-width: 1px;
+        vector-effect: non-scaling-stroke;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-animations="off"]) {
+        .settings-gear {
+            transition: transform 0.6s ease;
+        }
+
+        .settings-button:hover .settings-gear,
+        .settings-button:focus-visible .settings-gear {
+            transform: rotate(90deg);
+        }
+    }
+}
+
+/*
+ * Home <-> settings: the gear and the close button are the same named element, so
+ * the old one spins out while the new one spins in. Entering the settings page, the
+ * root doesn't crossfade and the two form blocks slide in (the second one after the
+ * first); leaving it, they slide back out (the old snapshots are still styled by the
+ * new page, so this applies in both directions).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-animations="off"]) {
+        .settings-button {
+            view-transition-name: settings-button;
+        }
+
+        .settings-main {
+            view-transition-name: settings-main;
+        }
+
+        .settings-secondary {
+            view-transition-name: settings-secondary;
+        }
+
+        &:has(.settings-main) {
+            &::view-transition-old(root),
+            &::view-transition-new(root) {
+                animation: none;
+            }
+        }
+
+        &::view-transition-group(settings-button) {
+            animation-duration: 0.125s;
+        }
+
+        &::view-transition-old(settings-button) {
+            animation: settings-button-out 0.15s ease-in-out both;
+        }
+
+        &::view-transition-new(settings-button) {
+            animation: settings-button-in 0.25s ease-in-out both;
+        }
+
+        &::view-transition-new(settings-main) {
+            animation: settings-slide-from-left 0.75s cubic-bezier(.36,.38,.24,1) both;
+        }
+
+        &::view-transition-new(settings-secondary) {
+            animation: settings-slide-from-right 1.15s cubic-bezier(.36,.38,.24,1) 0.12s both;
+        }
+
+        &::view-transition-old(settings-main) {
+            animation: settings-slide-from-left 0.3s cubic-bezier(.41,.13,.01,.99) reverse both;
+        }
+
+        &::view-transition-old(settings-secondary) {
+            animation: settings-slide-from-right 0.35s cubic-bezier(.41,.13,.01,.99) reverse both;
+        }
+    }
+}
+
+@keyframes settings-button-out {
+    to {
+        rotate: 90deg;
+    }
+}
+
+@keyframes settings-button-in {
+    from {
+        rotate: -90deg;
+    }
+}
+
+@keyframes settings-slide-from-left {
+    from {
+        transform: translateX(-100dvw);
+    }
+}
+
+@keyframes settings-slide-from-right {
+    from {
+        transform: translateX(100dvw);
+    }
+}
+
+.settings-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-link);
+}
+
+.settings-label {
+    &.disabled {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.settings-apply {
+    background-color: var(--color-link);
+    color: var(--color-bg);
+}
+
+.settings-apply:hover,
+.settings-apply:focus-visible {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+}
+
+/*
+ * Home/related list -> item page: the item <h1> is statically named `item-title`
+ * (see macros.njk) and title-transition.js gives the same name only to the clicked
+ * link, so that title slides to the <h1> without depending on hover or focus state.
+ */
+@media (prefers-reduced-motion: reduce) {
+    [style*="view-transition-class: item-title"] {
+        view-transition-name: none !important;
+    }
+}
+
+html[data-animations="off"] [style*="view-transition-class: item-title"] {
+    view-transition-name: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(.item-title) {
+        animation-duration: 0.7s;
+        animation-timing-function: ease-in-out;
+    }
+
+    /* The matched pair doesn't crossfade: only the item page title is shown, at full
+       opacity, and the group slides it up. `contain` scales it instead of stretching it. */
+    ::view-transition-old(.item-title) {
+        display: none;
+    }
+
+    /* Links that aren't the clicked one have no counterpart: fade them out in place */
+    ::view-transition-old(.item-title):only-child {
+        display: block;
+        animation-duration: 0.25s;
+    }
+
+    ::view-transition-new(.item-title) {
+        animation: none;
+        block-size: 100%;
+        inline-size: 100%;
+        object-position: left top;
+        opacity: 1;
     }
 }
 
@@ -296,25 +715,163 @@ scene-viewer {
 }
 
 .typing {
+    .keyboard {
+        transform: translateY(0.15rem);
+    }
+    .shape {
+        stroke: var(--color-text);
+        stroke-width: var(--stroke-hairline);
+    }
+    .surface {
+        fill: var(--color-text);
+    }
+    .mustache {
+        display: none;
+    }
+    .vector-accent {
+        fill: var(--color-accent);
+        stroke-color: var(--color-text);
+    }
     :is(.motion-one, .motion-two, .motion-three) {
         animation-iteration-count: infinite;
         animation-timing-function: ease-in-out;
         animation-fill-mode: forwards;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+    .hands .motion-two {
+        animation-delay: 0.15s;
+        transform-origin: left center;
+    }
+    .hands .motion-three {
+        animation-delay: 0.3s;
+        transform-origin: left center;
+    }
+    .hand-left.motion-one {
+        transform-box: view-box;
+    }
+    .hand-right.motion-one {
+        transform-box: view-box;
+    }
+    .hand-left {
+        .finger-one {
+            .motion-two {
+                animation-name: typing-motion-two-a;
+                animation-delay: 0.3s;
+            }
+            .motion-three {
+                animation-name: typing-motion-two-a;
+                animation-delay: 0.5s;
+            }
+        }
+        .finger-two {
+            .motion-two {
+                animation-name: typing-motion-three-b;
+                animation-delay: 0.5s;
+            }
+            .motion-three {
+                animation-name: typing-motion-three-b;
+                animation-delay: 0.7s;
+            }
+        }
+        .finger-three {
+            .motion-two {
+                animation-name: typing-motion-two-c;
+                animation-delay: 0.7s;
+            }
+            .motion-three {
+                animation-name: typing-motion-two-c;
+                animation-delay: 1s;
+            }
+        }
+        .finger-four {
+            .motion-two {
+                animation-name: typing-motion-three-a;
+                animation-delay: 0.5s;
+            }
+            .motion-three {
+                animation-name: typing-motion-three-a;
+                animation-delay: 0.7s;
+            }
+        }
+        .finger-five {
+            .motion-two {
+                animation-name: typing-motion-two-c;
+                animation-delay: 0.3s;
+            }
+            .motion-three {
+                animation-name: typing-motion-two-c;
+                animation-delay: 0.5s;
+            }
+        }
+    }
+    .hand-right {
+        .finger-one {
+            .motion-two {
+                animation-name: typing-motion-two-b;
+                animation-delay: 0.4s;
+            }
+            .motion-three {
+                animation-name: typing-motion-two-b;
+                animation-delay: 0.6s;
+            }
+        }
+        .finger-two {
+            .motion-two {
+                animation-name: typing-motion-three-a;
+                animation-delay: 0.65s;
+            }
+            .motion-three {
+                animation-name: typing-motion-three-a;
+                animation-delay: 0.9s;
+            }
+        }
+        .finger-three {
+            .motion-two {
+                animation-name: typing-motion-two-a;
+                animation-delay: 0.35s;
+            }
+            .motion-three {
+                animation-name: typing-motion-two-a;
+                animation-delay: 0.5s;
+            }
+        }
+        .finger-four {
+            .motion-two {
+                animation-name: typing-motion-three-b;
+                animation-delay: 0.7s;
+            }
+            .motion-three {
+                animation-name: typing-motion-three-b;
+                animation-delay: 0.75s;
+            }
+        }
+        .finger-five {
+            .motion-two {
+                animation-name: typing-motion-three-c;
+                animation-delay: 0.25s;
+            }
+            .motion-three {
+                animation-name: typing-motion-three-c;
+                animation-delay: 0.45s;
+            }
+        }
     }
     .motion-one {
-        animation-duration: 2.5s;
         animation-name: typing-motion-one;
+        animation-duration: 10s;
     }
     .motion-two {
-        animation-duration: 2s;
-        animation-name: typing-motion-two;
+        animation-duration: 4.25s;
     }
     .motion-three {
-        animation-duration: 1.5s;
-        animation-name: typing-motion-three;
+        animation-duration: 5s;
     }
 }
 
+html[data-mustache="on"] .typing .mustache {
+    display: inline;
+}
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -338,31 +895,182 @@ html[data-animations="off"] .typing .motion-three {
     fill: none;
 }
 
-.mirror {
-    transform: scaleX(-1);
+#svgIcon {
+    stroke-width: var(--stroke-hairline);
+}
+
+.feed-icon {
+    stroke-width: var(--stroke-icon);
+}
+
+/* Kids: livelier details on top of the colors and strokes above. */
+html[data-age="kids"] {
+    .settings-apply {
+        background-color: var(--color-link);
+        border-radius: 9999px;
+        color: #12306f;
+        font-weight: 700;
+        padding-inline: 1.5rem;
+    }
+
+    .settings-apply:hover,
+    .settings-apply:focus-visible {
+        background-color: var(--color-text);
+        color: #12306f;
+    }
+
+    .title-container .title,
+    .title.page-title {
+        color: var(--color-link);
+    }
+
+    .item-contents .first-letter {
+        border-radius: 0 0 1.25rem 1.25rem;
+    }
+
+    article ul li::marker {
+        color: var(--color-accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:not([data-animations="off"]) .title {
+            transition: rotate 0.2s ease-out;
+
+            &:hover,
+            &:focus-visible {
+                rotate: -1.5deg;
+            }
+        }
+    }
+}
+
+@keyframes vector-frame-animation {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(7rem);
+    }
+}
+
+@keyframes bg-item-animation {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes background-animation {
+    0% {
+        opacity: 1;
+        transform: scale(1.5) translateY(0);
+    }
+    25%, 100% {
+        opacity: 0;
+        transform: scale(2) translateY(-100%);
+    }
+}
+
+@keyframes items-animation {
+    from {
+        transform: translateY(3rem);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes item-contents-animation {
+    from {
+        translate: 0 5rem;
+    }
+    to {
+        translate: 0 0;
+    }
+}
+
+@keyframes item-info-animation {
+    from {
+        translate: 0 7rem;
+    }
+    to {
+        translate: 0 0;
+    }
+}
+
+@keyframes item-first-letter-animation {
+    from {
+        transform: translateY(1.75rem);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes items-category-animation {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(1.5rem);
+    }
 }
 
 @keyframes typing-motion-one {
-    0%, 100% {
-        rotate: 0deg;
+    0%, 50%, 100% {
+        transform: rotate(0deg);
     }
-    50% {
-        rotate: 0.25deg;
-    }
-}
-@keyframes typing-motion-two {
-    0%, 100% {
-        rotate: 0deg;
-    }
-    50% {
-        rotate: 0.5deg;
+    25% {
+        transform: rotate(1.25deg);
     }
 }
-@keyframes typing-motion-three {
-    0%, 100% {
-        rotate: 0deg;
+@keyframes typing-motion-two-a {
+    0%, 25%, 100% {
+        transform: rotate(0deg);
     }
-    50% {
-        rotate: 0.75deg;
+    12.5% {
+        transform: rotate(3.75deg);
+    }
+}
+@keyframes typing-motion-two-b {
+    0%, 75%, 100% {
+        transform: rotate(0deg);
+    }
+    37.5% {
+        transform: rotate(5deg);
+    }
+}
+@keyframes typing-motion-two-c {
+    0%, 35%, 100% {
+        transform: rotate(0deg);
+    }
+    17.5% {
+        transform: rotate(2.5deg);
+    }
+}
+@keyframes typing-motion-three-a {
+    0%, 85%, 100% {
+        transform: rotate(0deg);
+    }
+    42.5% {
+        transform: rotate(7deg);
+    }
+}
+@keyframes typing-motion-three-b {
+    0%, 40%, 100% {
+        transform: rotate(0deg);
+    }
+    20% {
+        transform: rotate(10deg);
+    }
+}
+@keyframes typing-motion-three-c {
+    0%, 90%, 100% {
+        transform: rotate(0deg);
+    }
+    45% {
+        transform: rotate(7.5deg);
     }
 }

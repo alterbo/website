@@ -1,4 +1,4 @@
-{% from 'layouts/components/macros.njk' import itemCard %}
+{% from 'layouts/components/macros.njk' import itemLink %}
 
 {% set safeAge = age | default('items') %}
 {% set loc = locale | lower %}
@@ -7,15 +7,16 @@
 {% set related = merged | sampleRelated(recByCat, page.url, 3) %}
 
 {% if related and related.length %}
-<section class="gap-10 grid">
-    <div class="inline-grid justify-self-start">
-        <hr />
-        <h2 class="font-primary mt-10 text-2xl pl-7 xs:pl-12 xs:text-3xl">{{ 'item.related' | t(locale) }}</h2>
-    </div>
-    <ul class="gap-y-7 grid grid-cols-[var(--auto-grid-related)] w-full">
+<section class="mb-10 mt-30">
+  <div class="items-category-container flex justify-end my-10 pr-7 xs:pr-30">
+    <h2 class="font-primary text-xl p-3 xs:text-5xl">
+      {{ 'item.related' | t(locale) }}
+    </h2>
+  </div>
+    <ul class="items-list title-container inline-flex flex-col gap-7">
       {% for item in related %}
-      <li class="flex">
-        {{ itemCard(item, locale) }}
+      <li class="item inline-flex">
+        {{ itemLink(item) }}
       </li>
       {% endfor %}
     </ul>

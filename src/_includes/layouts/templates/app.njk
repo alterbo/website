@@ -1,0 +1,48 @@
+{% extends 'layouts/base/base.njk' %}
+
+{% from 'layouts/components/macros.njk' import pageTitle %}
+
+{% block header %}
+    <div class="flex">
+        {% include 'layouts/components/home-button.njk' %}
+    </div>
+{% endblock %}
+
+{% block background %}
+    {% include 'layouts/components/item-background.njk' %}
+{% endblock %}
+
+{% block main %}
+    <main>
+        <article class="min-h-svh my-10 xs:mb-30">
+            <div class="inline-flex text-fg">
+                {{ pageTitle(title, page.url | slug) }}
+            </div>
+            {% include 'layouts/components/item-info.njk' %}
+            <div class="my-10">
+                <div class="item-contents max-w-screen-md mb-10 mx-auto px-7 pb-10 text-base text-fg md:text-lg xs:px-10">
+                    {% if description %}<p>{{ description }}</p>{% endif %}
+                    {% if content %}{{ content | sanitizeHtml | safe }}{% endif %}
+                </div>
+                <div class="ml-7 my-7 frame frame-lg frame-link frame-no-right xs:ml-30 xs:pr-37">
+                    <div class="flex flex-col items-start max-w-screen-md mx-auto p-7">
+                        <a
+                            id="app-button"
+                            class="inline-flex items-center gap-3 px-7 py-3 text-xl xs:text-3xl"
+                            href="{{ appUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {{ 'app.open' | t(locale) }}
+                            <svg class="fill-current" xmlns="http://www.w3.org/2000/svg" height="20" width="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H1v18h20V11h1v12H0V3h14v1zm10 5h-1V2.707L11.354 14.354l-.708-.708L22.293 2H16V1h8v8z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+        {% include 'layouts/components/related-items.njk' %}
+    </main>
+    <div class="py-10">
+        {% include 'layouts/components/footer.njk' %}
+    </div>
+{% endblock %}

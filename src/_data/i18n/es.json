@@ -4,8 +4,12 @@
   },
   "settings": {
     "title": "Configuración",
+    "open": "Abrir configuración",
+    "close": "Cerrar configuración",
+    "apply": "Ok",
     "language": "Idioma",
     "motion": "Movimiento",
+    "hairing": "Peluquería",
     "parental": "Control parental",
     "category": "Categoría"
   },
@@ -25,6 +29,12 @@
   "animations": {
     "label": "Animaciones"
   },
+  "hair": {
+    "label": "Cabello"
+  },
+  "mustache": {
+    "label": "Bigote"
+  },
   "story": {
     "start": "Comenzar historia",
     "navigation": "Navegación de la historia",
@@ -33,10 +43,8 @@
     "pageOf": "Página {{current}} de {{total}}"
   },
   "homepage": {
-    "title": "La página de inicio",
-    "titlefirst": "La",
-    "titlesecond": "Página de inicio",
-    "subtitle": "de Alberto Ferrero",
+    "title": "Sitio",
+    "subtitle": "Alberto Ferrero",
     "customheading": "Esta es la página de inicio, un lugar tranquilo.",
     "customtext": "Aquí podrás encontrar todo, o nada, o la página de inicio."
   },
@@ -52,6 +60,9 @@
   },
   "sequence": {
     "enter": "Entrar"
+  },
+  "app": {
+    "open": "Abrir app"
   },
   "feed": {
     "subscribe": "RSS"

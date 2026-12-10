@@ -1,47 +1,70 @@
 {% set locales = site.locales %}
-{% set ages = site.ages %}
 
-<div class="grid grid-cols-[max-content_1fr] gap-x-7 gap-y-3 items-center xs:gap-x-12">
-  <fieldset class="contents mr-7 my-2">
-    <legend class="sr-only">{{ 'settings.language' | t(locale) }}</legend>
-    <div class="col-start-1 mb-1 text-slate-600 text-lg dark:text-slate-400">
-      {{ 'settings.language' | t(locale) }}
-    </div>
-    <div class="col-start-2 flex gap-7 m-2">
-      {% for item in locales %}
-        <custom-radio-button
-          category="locale"
-          name="locale"
-          value="{{ item.value }}"
-          label="{{ ('locale.' + item.value) | t(locale) }}"
-          {% if item.value === locale %}checked{% endif %}
-        >
-        </custom-radio-button>
-      {% endfor %}
-    </div>
-  </fieldset>
+<form data-settings-form class="flex flex-col gap-10 text-lg" novalidate>
+  <div class="settings-main mr-[10dvw] frame frame-lg frame-no-left py-10 px-[5dvw] xs:px-[25dvw]">
+    <div class="flex flex-col gap-10 pl-[10dvw]">
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.language' | t(locale) }}</legend>
+        <div class="flex gap-7">
+          {% for item in locales %}
+            <label class="inline-flex items-center gap-3 cursor-pointer">
+              <input
+                class="settings-input"
+                type="radio"
+                name="locale"
+                value="{{ item.value }}"
+                {% if item.value === locale %}checked{% endif %}
+              >
+              <span>{{ ('locale.' + item.value) | t(locale) }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
 
-  <fieldset class="contents mr-7 my-2">
-    <legend class="sr-only">{{ 'settings.parental' | t(locale) }}</legend>
-    <div class="col-start-1 mb-1 text-slate-600 text-lg dark:text-slate-400">
-      {{ 'settings.parental' | t(locale) }}
-    </div>
-    <div class="col-start-2 flex flex-col m-2">
-      <custom-checkbox id="custom-checkbox" label="{{ 'kids.label' | t(locale) }}" {% if age === 'kids' %}checked{% endif %}></custom-checkbox>
-    </div>
-  </fieldset>
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.parental' | t(locale) }}</legend>
+        <label class="inline-flex items-center gap-3 cursor-pointer">
+          <input class="settings-input" type="checkbox" name="age" value="kids">
+          <span>{{ 'kids.label' | t(locale) }}</span>
+        </label>
+      </fieldset>
 
-  <fieldset class="contents mr-7 my-2">
-    <legend class="sr-only">{{ 'settings.motion' | t(locale) }}</legend>
-    <div class="col-start-1 mb-1 text-slate-600 text-lg dark:text-slate-400">
-      {{ 'settings.motion' | t(locale) }}
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.motion' | t(locale) }}</legend>
+        <label class="inline-flex items-center gap-3 cursor-pointer">
+          <input class="settings-input" type="checkbox" name="animations" value="on" checked>
+          <span>{{ 'animations.label' | t(locale) }}</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-3">
+        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.hairing' | t(locale) }}</legend>
+        <div class="flex gap-7">
+          <label class="inline-flex items-center disabled gap-3 settings-label">
+            <input class="settings-input" disabled type="checkbox" name="hair" value="off">
+            <span>{{ 'hair.label' | t(locale) }}</span>
+          </label>
+          <label class="inline-flex items-center gap-3 cursor-pointer">
+            <input class="settings-input" type="checkbox" name="mustache" value="on">
+            <span>{{ 'mustache.label' | t(locale) }}</span>
+          </label>
+        </div>
+      </fieldset>
     </div>
-    <div class="col-start-2 flex flex-col m-2">
-      <custom-checkbox
-        id="custom-checkbox-animations"
-        label="{{ 'animations.label' | t(locale) }}"
-        {% if (animations | default('on')) === 'on' %}checked{% endif %}
-      ></custom-checkbox>
+  </div>
+
+  <div class="settings-secondary items-end ml-[10dvw] frame frame-lg frame-no-right py-10 px-[5dvw] self-end xs:px-[25dvw]">
+    <div class="flex flex-col w-[80dvw] xs:w-[40dvw]">
+      <button type="submit" class="settings-apply px-6 py-2 self-start text-2xl cursor-pointer">
+        {{ 'settings.apply' | t(locale) }}
+      </button>
     </div>
-  </fieldset>
-</div>
+  </div>
+
+  <noscript>
+    <p class="text-sm">
+      <a href="/en/items/">English</a> ·
+      <a href="/es/items/">Español</a>
+    </p>
+  </noscript>
+</form>
