@@ -113,6 +113,20 @@
 <polygon class="gear-bar"{% if flip %} transform="translate(24 0) scale(-1 1)"{% endif %} points="5,1 9,1 19,13 9,25 5,25 15,13"></polygon>
 {% endmacro %}
 
+{# The four gear bars as independent <svg> boxes (inner SVG elements can't get a view-transition-name). With close = true the plus bars (0deg and 90deg) are turned 45deg to sit right over the two bars of the close cross #}
+{% macro gearBars(close = false) %}
+{% for angle in [0, 45, 90, 135] %}
+<svg
+    class="gear-bar-svg{% if close and angle % 90 == 0 %} is-plus{% endif %}"
+    style="--angle: {{ angle }}deg; --vt-name: settings-bar-{{ angle }}"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+><rect class="gear-bar" x="10" y="1" width="4" height="24"></rect></svg>
+{% endfor %}
+{% endmacro %}
+
 {# A gear/close bar: a thin outline with thicker straight corners, like .frame #}
 {% macro gearBar(angle) %}
 <g transform="rotate({{ angle }} 12 13)">

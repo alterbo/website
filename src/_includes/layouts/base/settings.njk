@@ -1,10 +1,10 @@
 {% set locales = site.locales %}
 
-<form data-settings-form class="flex flex-col gap-10 text-lg" novalidate>
+<form data-settings-form class="flex flex-col gap-10 text-base" novalidate>
   <div class="settings-main mr-[10dvw] frame frame-lg frame-no-left py-10 px-[5dvw] xs:px-[25dvw]">
     <div class="flex flex-col gap-10 pl-[10dvw]">
       <fieldset class="flex flex-col gap-3">
-        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.language' | t(locale) }}</legend>
+        <legend class="mb-2 text-xl text-fg-muted">{{ 'settings.language' | t(locale) }}</legend>
         <div class="flex gap-7">
           {% for item in locales %}
             <label class="inline-flex items-center gap-3 cursor-pointer">
@@ -22,7 +22,7 @@
       </fieldset>
 
       <fieldset class="flex flex-col gap-3">
-        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.parental' | t(locale) }}</legend>
+        <legend class="mb-2 text-xl text-fg-muted">{{ 'settings.parental' | t(locale) }}</legend>
         <label class="inline-flex items-center gap-3 cursor-pointer">
           <input class="settings-input" type="checkbox" name="age" value="kids">
           <span>{{ 'kids.label' | t(locale) }}</span>
@@ -30,7 +30,7 @@
       </fieldset>
 
       <fieldset class="flex flex-col gap-3">
-        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.motion' | t(locale) }}</legend>
+        <legend class="mb-2 text-xl text-fg-muted">{{ 'settings.motion' | t(locale) }}</legend>
         <label class="inline-flex items-center gap-3 cursor-pointer">
           <input class="settings-input" type="checkbox" name="animations" value="on" checked>
           <span>{{ 'animations.label' | t(locale) }}</span>
@@ -38,7 +38,7 @@
       </fieldset>
 
       <fieldset class="flex flex-col gap-3">
-        <legend class="mb-2 text-2xl text-fg-muted">{{ 'settings.hairing' | t(locale) }}</legend>
+        <legend class="mb-2 text-xl text-fg-muted">{{ 'settings.hairing' | t(locale) }}</legend>
         <div class="flex gap-7">
           <label class="inline-flex items-center disabled gap-3 settings-label">
             <input class="settings-input" disabled type="checkbox" name="hair" value="off">

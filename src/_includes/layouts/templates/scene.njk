@@ -24,7 +24,7 @@
             </p>
             {% include 'layouts/components/close-button.njk' %}
         </header>
-        <section role="group" aria-labelledby="scene-heading" class="min-h-0">
+        <section role="group" aria-labelledby="scene-heading" class="scene-stage min-h-0">
             <scene-viewer
                 animation="{{ animation }}"
                 class="text-lg xs:text-2xl"
@@ -40,7 +40,7 @@
             aria-label="Story navigation"
             class="flex justify-between pb-3 px-3 w-full"
         >
-            <a id="prev-button" aria-label="Previous page" rel="prev" class="m-2 p-3 text-[var(--color-text)]">
+            <a id="prev-button" aria-label="Previous page" rel="prev" class="scene-control m-2 p-3 text-[var(--color-text)]">
                 <svg
                     aria-hidden="true"
                     focusable="false"
@@ -51,7 +51,7 @@
                     {{ chevronBar(true) }}
                 </svg>
             </a>
-            <a id="next-button" aria-label="Next page" rel="next" class="m-2 p-3 text-[var(--color-text)]">
+            <a id="next-button" aria-label="Next page" rel="next" class="scene-control m-2 p-3 text-[var(--color-text)]">
                 <svg
                     aria-hidden="true"
                     focusable="false"

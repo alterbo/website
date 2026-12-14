@@ -1,6 +1,6 @@
 {% extends 'layouts/base/base.njk' %}
 
-{% from 'layouts/components/macros.njk' import gearBar %}
+{% from 'layouts/components/macros.njk' import gearBars %}
 
 {% block main %}
     <main class="items-container flex flex-col">
@@ -12,10 +12,9 @@
                 class="settings-button text-[var(--color-text)]"
             >
                 <span class="sr-only">{{ 'settings.close' | t(locale) }}</span>
-                <svg class="settings-gear vector w-10 h-[45px] md:w-[60px] md:h-[68px]" width="60" height="68" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                    {{ gearBar(45) }}
-                    {{ gearBar(135) }}
-                </svg>
+                <span class="settings-gear is-close relative w-10 h-[45px] md:w-[60px] md:h-[68px]" aria-hidden="true">
+                    {{ gearBars(true) }}
+                </span>
             </a>
         </header>
         {% include 'layouts/base/settings.njk' %}

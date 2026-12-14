@@ -4,6 +4,10 @@ import './title-transition.js';
 
 const qs = (sel) => document.querySelector(sel);
 
+if (document.getElementById('controls')) {
+    import('./scene-transition.js');
+}
+
 const ALLOWED = {
     locale: new Set(['en', 'es']),
     age: new Set(['items', 'kids']),

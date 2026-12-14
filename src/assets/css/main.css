@@ -489,10 +489,14 @@ fieldset > legend {
 
 .frame-no-left {
     --frame-left: 0;
+
+    &::before { inset-inline-start: 0 }
 }
 
 .frame-no-right {
     --frame-right: 0;
+
+    &::before { inset-inline-end: 0 }
 }
 
 .title {
@@ -524,32 +528,53 @@ fieldset > legend {
         stroke-width: 1px;
         vector-effect: non-scaling-stroke;
     }
+
+    /* Each bar is its own <svg> turned around the gear centre (12,13 in the viewBox) */
+    .gear-bar-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        transform: rotate(calc(var(--angle) + var(--turn, 0deg) + var(--spin, 0deg)));
+        transform-origin: 50% 53.7%;
+    }
+
+    /* The close cross: the plus bars lie over the diagonal ones, which never move */
+    &.is-close .is-plus {
+        --turn: 45deg;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     html:not([data-animations="off"]) {
-        .settings-gear {
+        .settings-gear .gear-bar-svg {
             transition: transform 0.6s ease;
         }
 
-        .settings-button:hover .settings-gear,
-        .settings-button:focus-visible .settings-gear {
-            transform: rotate(90deg);
+        @media (hover: hover) {
+            .settings-button:hover .settings-gear,
+            .settings-button:focus-visible .settings-gear {
+                --spin: 90deg;
+            }
         }
     }
 }
 
 /*
- * Home <-> settings: the gear and the close button are the same named element, so
- * the old one spins out while the new one spins in. Entering the settings page, the
- * root doesn't crossfade and the two form blocks slide in (the second one after the
- * first); leaving it, they slide back out (the old snapshots are still styled by the
- * new page, so this applies in both directions).
+ * Home <-> settings: the gear and the close button are the same four bars, each one
+ * a named element. In the settings page the plus bars lie over the diagonal ones, so
+ * only the plus bars turn 45deg (the group morph interpolates the old and new
+ * rotation) while the diagonal bars stay still. Entering the
+ * settings page, the root doesn't crossfade and the two form blocks slide in (the
+ * second one after the first); leaving it, they slide back out (the old snapshots
+ * are still styled by the new page, so this applies in both directions).
  */
 @media (prefers-reduced-motion: no-preference) {
     html:not([data-animations="off"]) {
-        .settings-button {
-            view-transition-name: settings-button;
+        .settings-button .gear-bar-svg {
+            view-transition-name: var(--vt-name);
+            view-transition-class: settings-bar;
         }
 
         .settings-main {
@@ -567,16 +592,9 @@ fieldset > legend {
             }
         }
 
-        &::view-transition-group(settings-button) {
-            animation-duration: 0.125s;
-        }
-
-        &::view-transition-old(settings-button) {
-            animation: settings-button-out 0.15s ease-in-out both;
-        }
-
-        &::view-transition-new(settings-button) {
-            animation: settings-button-in 0.25s ease-in-out both;
+        &::view-transition-group(.settings-bar) {
+            animation-duration: 0.75s;
+            animation-timing-function: ease-in-out;
         }
 
         &::view-transition-new(settings-main) {
@@ -597,18 +615,6 @@ fieldset > legend {
     }
 }
 
-@keyframes settings-button-out {
-    to {
-        rotate: 90deg;
-    }
-}
-
-@keyframes settings-button-in {
-    from {
-        rotate: -90deg;
-    }
-}
-
 @keyframes settings-slide-from-left {
     from {
         transform: translateX(-100dvw);
@@ -618,6 +624,100 @@ fieldset > legend {
 @keyframes settings-slide-from-right {
     from {
         transform: translateX(100dvw);
+    }
+}
+
+/*
+ * Scene controls. Hover and press feedback is immediate: the arrows lean towards
+ * where they lead, the close cross takes a quarter turn and all of them shrink a
+ * bit while pressed.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-animations="off"]) {
+        .scene-control svg {
+            transition: translate 0.25s ease, rotate 0.4s ease, scale 0.15s ease;
+        }
+
+        @media (hover: hover) {
+            .scene-control[rel="prev"]:is(:hover, :focus-visible) svg {
+                translate: -0.375rem 0;
+            }
+
+            .scene-control[rel="next"]:is(:hover, :focus-visible) svg {
+                translate: 0.375rem 0;
+            }
+
+            .scene-close:is(:hover, :focus-visible) svg {
+                rotate: 90deg;
+            }
+        }
+    }
+}
+
+/*
+ * Scene -> scene (see scene-transition.js): the header and controls stay in place while
+ * the scene slides a little in the direction of travel as it fades out and in. The arrow
+ * pointing that way is pushed in the same direction when it appears.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-animations="off"]) {
+        &:active-view-transition-type(scene-forward) {
+            --scene-dir: 1;
+        }
+
+        &:active-view-transition-type(scene-backward) {
+            --scene-dir: -1;
+        }
+
+        &:active-view-transition-type(scene-forward, scene-backward) {
+            .scene-stage {
+                view-transition-name: scene-stage;
+            }
+
+            .scene-control[rel="prev"] {
+                view-transition-name: scene-prev;
+            }
+
+            .scene-control[rel="next"] {
+                view-transition-name: scene-next;
+            }
+
+            &::view-transition-old(scene-stage) {
+                animation: scene-out 0.2s ease-in both;
+            }
+
+            &::view-transition-new(scene-stage) {
+                animation: scene-in 0.4s cubic-bezier(.2,.7,.2,1) 0.1s both;
+            }
+        }
+
+        &:active-view-transition-type(scene-forward)::view-transition-old(scene-next),
+        &:active-view-transition-type(scene-backward)::view-transition-old(scene-prev) {
+            animation: none;
+        }
+
+        &:active-view-transition-type(scene-forward)::view-transition-new(scene-next),
+        &:active-view-transition-type(scene-backward)::view-transition-new(scene-prev) {
+            animation: scene-arrow-in 0.45s cubic-bezier(.2,.7,.2,1) both;
+        }
+    }
+}
+
+@keyframes scene-out {
+    to {
+        translate: calc(var(--scene-dir) * -1.5rem) 0;
+    }
+}
+
+@keyframes scene-in {
+    from {
+        translate: calc(var(--scene-dir) * 1.5rem) 0;
+    }
+}
+
+@keyframes scene-arrow-in {
+    from {
+        translate: calc(var(--scene-dir) * -1rem) 0;
     }
 }
 
