@@ -52,8 +52,8 @@
   --stroke-hairline: 1px;
   --stroke-arrow: 1.5px;
   --stroke-icon: 2px;
-  --stroke-vector: 3px;
-  --stroke-vector-wide: 2px;
+  --stroke-vector: 1.35px;
+  --stroke-vector-wide: 1.125px;
   --color-bg: #fdfdfd;
   --color-bg-light: #f1f1f1;
   --color-border: #252525;
@@ -114,8 +114,8 @@ html[data-age="kids"] {
   --stroke-hairline: 2px;
   --stroke-arrow: 3px;
   --stroke-icon: 3px;
-  --stroke-vector: 4.5px;
-  --stroke-vector-wide: 3.5px;
+  --stroke-vector: 2px;
+  --stroke-vector-wide: 1.65px;
 }
 
 @media (prefers-color-scheme: dark) {
