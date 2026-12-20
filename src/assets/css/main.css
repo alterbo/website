@@ -308,7 +308,8 @@ fieldset > legend {
 
 .background-illustration {
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto 0;
+    height: 100lvh;
     z-index: -1;
     pointer-events: none;
     contain: paint;
@@ -324,6 +325,7 @@ fieldset > legend {
     .bg-item-static {
         position: absolute;
         inset: 0;
+        height: 100%;
         transition: opacity 0.75s ease;
     }
 
@@ -353,8 +355,8 @@ fieldset > legend {
 .bg-item,
 .bg-item-static {
     svg {
+        width: 100%;
         animation: bg-item-animation linear both;
-        transform: translateX(-150svh);
     }
 }
 
@@ -366,7 +368,8 @@ fieldset > legend {
 
 .bg-item-static svg {
     animation-direction: reverse;
-    animation-timeline: view();
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 35svh;
 }
 
 .item-vector-frame {
@@ -1069,7 +1072,7 @@ html[data-age="kids"] {
     }
     25%, 100% {
         opacity: 0;
-        transform: scale(2) translateY(-100%);
+        transform: scale(2) translateY(-100lvh);
     }
 }
 
