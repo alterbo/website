@@ -18,6 +18,7 @@ export default {
       'the-four-scooters'
     ],
     tale: [
+      'stories-from-madrid',
       'customer-service',
       'grunge-mustache',
       'friday-deployment',
@@ -45,6 +46,7 @@ export default {
       'los-cuatro-patinetes'
     ],
     tale: [
+      'historias-de-madrid',
       'atencion-al-cliente',
       'bigote-grunge',
       'el-cuello-del-desarrollador',

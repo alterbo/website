@@ -72,7 +72,7 @@
 {% endmacro %}
 
 {% macro itemCast(cast) %}
-    <h2 class="font-primary text-xl md:text-3xl">Cast:</h2>
+    <h2 class="font-primary text-2xl md:text-3xl">Cast:</h2>
     <ul class="text-fg">
         {% for item in cast %}
             <li>{{ item }}</li>
@@ -82,11 +82,15 @@
 
 {% macro itemFooter(date, locale) %}
     <footer>
-        <p class="font-primary text-fg">
-            {{ 'Created on' if locale == 'en' else 'Creado el' }}
-            <time datetime="{{ date }}">{{ date | asPostDate(locale) }}</time>
-            {{ 'by' if locale === 'en' else 'por' }} Alberto Ferrero.
-        </p>
+        <div class="font-primary text-fg text-lg xs:text-xl">
+            <p>
+                {{ 'Created on' if locale == 'en' else 'Creado el' }}
+                <time datetime="{{ date }}">{{ date | asPostDate(locale) }}</time>
+            </p>
+            <div>
+                {{ 'by' if locale === 'en' else 'por' }} Alberto Ferrero.
+            </div>
+        </div>
     </footer>
 {% endmacro %}
 
@@ -103,7 +107,7 @@
 {% endmacro %}
 
 {% macro itemSubtitle(title) %}
-    <p class="font-primary text-lg text-fg md:text-xl">
+    <p class="font-primary text-xl text-fg xs:text-2xl">
         {{ title }}
     </p>
 {% endmacro %}
